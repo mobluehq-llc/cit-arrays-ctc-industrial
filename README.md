@@ -1,10 +1,12 @@
 # Covering arrays for two CT Competition industrial models
 
-Three constrained covering arrays, each smaller than the best result reported in the
+Five constrained covering arrays, each smaller than the best result reported in the
 CT Competition 2023 (held with a 300-second time limit per run).
 
 | Folder | Model | Strength | Rows | CT Competition 2023 best |
 |---|---|---|---|---|
+| `ind2_t3` | CommProtocol (IBM; INDUSTRIAL_2) | 3 | 41 | 45 |
+| `ind2_t4` | CommProtocol (IBM; INDUSTRIAL_2) | 4 | 83 | 97 |
 | `ind2_t5` | CommProtocol (IBM; INDUSTRIAL_2) | 5 | 150 | 158 |
 | `ind13_t5` | SIENA (INDUSTRIAL_13) | 5 | 414 | 423 |
 | `ind2_t6` | CommProtocol (IBM; INDUSTRIAL_2) | 6 | 215 | 235 |
@@ -28,9 +30,13 @@ The checker lists every configuration that satisfies all the constraints, then c
 that no row breaks a constraint and that every t-way combination found in some valid
 configuration appears in some row. Expected output:
 
+    ind2_t3   rows 41 distinct 41 violating_rows 0 required_t_tuples 1650 uncovered 0
+    ind2_t4   rows 83 distinct 83 violating_rows 0 required_t_tuples 5978 uncovered 0
     ind2_t5   rows 150 distinct 150 violating_rows 0 required_t_tuples 14430 uncovered 0
     ind13_t5  rows 414 distinct 414 violating_rows 0 required_t_tuples 9807 uncovered 0
     ind2_t6   rows 215 distinct 215 violating_rows 0 required_t_tuples 23865 uncovered 0
+
+Version 1.1 adds `ind2_t3` and `ind2_t4`.
 
 Verify the files with `shasum -a 256 -c SHA256SUMS`.
 
