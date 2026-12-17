@@ -1,0 +1,3 @@
+strength 5 parameters 11 domains [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 7] constraints 128 valid_configurations 364
+rows 150 distinct 150 violating_rows 0 required_t_tuples 14430 uncovered 0
+RESULT PASS
