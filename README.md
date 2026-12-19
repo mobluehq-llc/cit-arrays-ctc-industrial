@@ -1,6 +1,6 @@
-# Covering arrays for two CT Competition industrial models
+# Covering arrays for three CT Competition industrial models
 
-Five constrained covering arrays, each smaller than the best result reported in the
+Six constrained covering arrays, each smaller than the best result reported in the
 CT Competition 2023 (held with a 300-second time limit per run).
 
 | Folder | Model | Strength | Rows | CT Competition 2023 best |
@@ -10,6 +10,7 @@ CT Competition 2023 (held with a 300-second time limit per run).
 | `ind2_t5` | CommProtocol (IBM; INDUSTRIAL_2) | 5 | 150 | 158 |
 | `ind13_t5` | SIENA (INDUSTRIAL_13) | 5 | 414 | 423 |
 | `ind2_t6` | CommProtocol (IBM; INDUSTRIAL_2) | 6 | 215 | 235 |
+| `ind14_t3` | Healthcare4 (INDUSTRIAL_14) | 3 | 255 | 294 |
 
 We found no smaller published figure for these models.
 
@@ -36,10 +37,16 @@ configuration appears in some row. Expected output:
     ind13_t5  rows 414 distinct 414 violating_rows 0 required_t_tuples 9807 uncovered 0
     ind2_t6   rows 215 distinct 215 violating_rows 0 required_t_tuples 23865 uncovered 0
 
-Version 1.1 adds `ind2_t3` and `ind2_t4`.
+`ind14_t3` has 35 parameters, too many to list every configuration, so check it with
+`check_ca_large.py`, which tests each combination exactly by a backtracking search:
+
+    python3 -I check_ca_large.py ind14_t3
+    ind14_t3  rows 255 distinct 255 violating_rows 0 required_t_tuples 191398 uncovered 0
+
+Version 1.1 adds `ind2_t3` and `ind2_t4`. Version 1.2 adds `ind14_t3`, found with AL, the automated learning software developed by MOBLUEHQ, using stock solvers.
 
 Verify the files with `shasum -a 256 -c SHA256SUMS`.
 
-**Credit.** Adam Faust, MOBLUEHQ
+**Credit.** Adam Faust, MOBLUEHQ, Inc.
 
 **Licence.** The arrays and model files are CC BY 4.0; the checker is MIT (see `LICENSE`). Please cite this record or credit "Adam Faust, MOBLUEHQ".
