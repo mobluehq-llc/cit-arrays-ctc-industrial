@@ -10,7 +10,7 @@ CT Competition 2023 (held with a 300-second time limit per run).
 | `ind2_t5` | CommProtocol (IBM; INDUSTRIAL_2) | 5 | 150 | 158 |
 | `ind13_t5` | SIENA (INDUSTRIAL_13) | 5 | 414 | 423 |
 | `ind2_t6` | CommProtocol (IBM; INDUSTRIAL_2) | 6 | 215 | 235 |
-| `ind14_t3` | Healthcare4 (INDUSTRIAL_14) | 3 | 255 | 294 |
+| `ind14_t3` | Healthcare4 (INDUSTRIAL_14) | 3 | 251 | 294 |
 
 We found no smaller published figure for the INDUSTRIAL_2 and INDUSTRIAL_13 arrays. For INDUSTRIAL_14 we compared only against the CT Competition 2023 results.
 
@@ -41,9 +41,9 @@ configuration appears in some row. Expected output:
 `check_ca_large.py`, which tests each combination exactly by a backtracking search:
 
     python3 -I check_ca_large.py ind14_t3
-    ind14_t3  rows 255 distinct 255 violating_rows 0 required_t_tuples 191398 uncovered 0
+    ind14_t3  rows 251 distinct 251 violating_rows 0 required_t_tuples 191398 uncovered 0
 
-Version 1.1 adds `ind2_t3` and `ind2_t4`. Version 1.2 adds `ind14_t3`, found with AL, the automated learning software developed by MOBLUEHQ, using stock solvers. Version 1.3 corrects the comparison sentence above.
+Version 1.1 adds `ind2_t3` and `ind2_t4`. Version 1.2 adds `ind14_t3`, found with AL, the automated learning software developed by MOBLUEHQ, using stock solvers. Version 1.3 corrects the comparison sentence above. Version 1.4 replaces `ind14_t3` with a smaller array (251 rows, down from 255).
 
 Verify the files with `shasum -a 256 -c SHA256SUMS`.
 
