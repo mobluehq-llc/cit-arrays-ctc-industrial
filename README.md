@@ -1,6 +1,6 @@
 # Covering arrays for three CT Competition industrial models
 
-Six constrained covering arrays, each smaller than the best result reported in the
+Seven constrained covering arrays, each smaller than the best result reported in the
 CT Competition 2023 (held with a 300-second time limit per run).
 
 | Folder | Model | Strength | Rows | CT Competition 2023 best |
@@ -11,6 +11,7 @@ CT Competition 2023 (held with a 300-second time limit per run).
 | `ind13_t5` | SIENA (INDUSTRIAL_13) | 5 | 414 | 423 |
 | `ind2_t6` | CommProtocol (IBM; INDUSTRIAL_2) | 6 | 215 | 235 |
 | `ind14_t3` | Healthcare4 (INDUSTRIAL_14) | 3 | 246 | 294 |
+| `ind14_t4` | Healthcare4 (INDUSTRIAL_14) | 4 | 1,584 | 1,632 |
 
 We found no smaller published figure for the INDUSTRIAL_2 and INDUSTRIAL_13 arrays. For INDUSTRIAL_14 we compared only against the CT Competition 2023 results.
 
@@ -22,6 +23,8 @@ We found no smaller published figure for the INDUSTRIAL_2 and INDUSTRIAL_13 arra
 | `run.model` | Strength, parameter count and domain sizes (CASA format). |
 | `run.cons` | The constraints (CASA format), translated from the competition's model file. |
 | `check_output.txt` | The checker's output for that folder. |
+
+`ind14_t4` uses the same model as `ind14_t3`, so it holds only the rows and the checker's output.
 
 **How to check.** With Python 3 and no installs:
 
@@ -43,7 +46,12 @@ configuration appears in some row. Expected output:
     python3 -I check_ca_large.py ind14_t3
     ind14_t3  rows 246 distinct 246 violating_rows 0 required_t_tuples 191398 uncovered 0
 
-Version 1.1 adds `ind2_t3` and `ind2_t4`. Version 1.2 adds `ind14_t3`, found with AL, the automated learning software developed by MOBLUEHQ, using stock solvers. Version 1.3 corrects the comparison sentence above. Version 1.4 replaces `ind14_t3` with a smaller array (251 rows, down from 255). Version 1.5 replaces it again (248 rows). Version 1.6 replaces it again (246 rows).
+`ind14_t4` takes its model from the `ind14_t3` folder, with strength 4 (about half a minute):
+
+    python3 -I check_ca_large.py ind14_t4 ind14_t3 4
+    ind14_t4  rows 1584 distinct 1584 violating_rows 0 required_t_tuples 4625149 uncovered 0
+
+Version 1.1 adds `ind2_t3` and `ind2_t4`. Version 1.2 adds `ind14_t3`, found with AL, the automated learning software developed by MOBLUEHQ, using stock solvers. Version 1.3 corrects the comparison sentence above. Version 1.4 replaces `ind14_t3` with a smaller array (251 rows, down from 255). Version 1.5 replaces it again (248 rows). Version 1.6 replaces it again (246 rows). Version 1.7 adds `ind14_t4` (1,584 rows), found with AL; it is smaller than the 1,632 reported in the CT Competition 2023 results, is not proven smallest, and we have not searched later papers.
 
 Verify the files with `shasum -a 256 -c SHA256SUMS`.
 

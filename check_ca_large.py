@@ -1,6 +1,8 @@
 """Check a constrained covering array whose model is too large to list every configuration.
 
 Usage: python3 -I check_ca_large.py <folder>   (folder holds run.model, run.cons, best.rows.json)
+       python3 -I check_ca_large.py <folder> <model folder> <strength>
+       (rows from <folder>, run.model and run.cons from <model folder>, strength as given)
 
 Same file formats and same rule as check_ca.py: a t-way combination is required if
 some configuration satisfying every constraint contains it. Instead of listing all
@@ -13,8 +15,11 @@ exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "chec
 
 def main():
     d = sys.argv[1]
-    t, k, sizes, offs = read_model(os.path.join(d, "run.model"))
-    clauses = read_cons(os.path.join(d, "run.cons"))
+    m = sys.argv[2] if len(sys.argv) > 2 else d
+    t, k, sizes, offs = read_model(os.path.join(m, "run.model"))
+    if len(sys.argv) > 3:
+        t = int(sys.argv[3])
+    clauses = read_cons(os.path.join(m, "run.cons"))
     rows = [tuple(r) for r in json.load(open(os.path.join(d, "best.rows.json")))["rows"]]
     for r in rows:
         if len(r) != k or any(not isinstance(v, int) or not 0 <= v < sizes[i] for i, v in enumerate(r)):
